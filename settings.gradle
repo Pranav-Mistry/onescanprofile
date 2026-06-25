@@ -1,0 +1,27 @@
+pluginManagement {
+    // This block must appear before any other statements in the script
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// This ensures that the buildscript block in the root build.gradle can find its dependencies
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "OneScanProfile"
+include ':app'

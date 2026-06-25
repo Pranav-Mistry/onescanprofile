@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Professional Color Scheme -->
+    <color name="primary_light">#5D9CEC</color>  <!-- Soft Blue -->
+    <color name="primary">#3F51B5</color>        <!-- Deep Indigo -->
+    <color name="primary_dark">#303F9F</color>   <!-- Dark Indigo -->
+    <color name="accent">#4CAF50</color>         <!-- Green Accent -->
+    <color name="accent_light">#81C784</color>   <!-- Light Green -->
+    <color name="error">#F44336</color>          <!-- Error Red -->
+    <color name="success">#4CAF50</color>        <!-- Success Green -->
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>   <!-- Almost Black -->
+    <color name="text_secondary">#757575</color> <!-- Dark Gray -->
+    <color name="text_hint">#BDBDBD</color>      <!-- Light Gray -->
+    
+    <!-- UI Colors -->
+    <color name="divider">#E0E0E0</color>       <!-- Light Gray for dividers -->
+    <color name="background">#FAFAFA</color>    <!-- Off-White background -->
+    <color name="surface">#FFFFFF</color>        <!-- White surface -->
+    <color name="border">#EEEEEE</color>         <!-- Very Light Gray for borders -->
+    
+    <!-- Material Design colors (kept for compatibility) -->
+    <color name="purple_200">@color/primary_light</color>
+    <color name="purple_500">@color/primary</color>
+    <color name="purple_700">@color/primary_dark</color>
+    <color name="teal_200">@color/accent_light</color>
+    <color name="teal_700">@color/accent</color>
+</resources>

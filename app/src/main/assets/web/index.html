@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - OneScan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .profile-card {
+            background: #ffffff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #4a6cf7 0%, #2541b2 100%);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .profile-image-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            padding: 3px;
+            background: white;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .profile-name {
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .profile-title {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            font-weight: 400;
+        }
+        
+        .profile-body {
+            padding: 30px;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            color: #2d3748;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e0;
+        }
+        
+        /* Moved to social-link i styles */
+        
+        /* Social link icons */
+        .social-link i {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #edf2f7;
+            display: flex !important; /* Force display */
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        /* Specific icon colors and fixes */
+        .social-link i.fas,
+        .social-link i.fab {
+            color: #4a5568; /* Default icon color */
+        }
+        
+        .social-link i.fa-envelope { color: #d44638 !important; }
+        .social-link i.fa-phone { color: #25d366 !important; }
+        .social-link i.fa-github { color: #333 !important; }
+        .social-link i.fa-github-alt { color: #333 !important; }
+        .social-link i.fa-linkedin { color: #0a66c2 !important; }
+        .social-link i.fa-linkedin-in { color: #0a66c2 !important; }
+        .social-link i.fa-file-pdf { color: #e74c3c !important; }
+        
+        /* External link icon */
+        .social-link .fa-external-link-alt {
+            color: #a0aec0 !important;
+            font-size: 12px !important;
+            margin: 0 0 0 10px !important;
+            width: auto !important;
+            height: auto !important;
+            background: none !important;
+        }
+        
+        .link-text {
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .link-title {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 3px;
+        }
+        
+        .link-url {
+            display: block;
+            font-size: 12px;
+            color: #718096;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .no-links {
+            text-align: center;
+            color: #718096;
+            padding: 20px;
+        }
+        
+        /* Loading Spinner */
+        #loading {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #4a6cf7;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Section Heading */
+        .section-heading {
+            text-align: center;
+            color: #2d3748;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .section-heading:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: #4a6cf7;
+            border-radius: 2px;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            .section-heading {
+                color: #e2e8f0;
+            }
+        }
+        
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            
+            .profile-card {
+                background: #1e1e1e;
+                border: 1px solid #333;
+            }
+            
+            .social-link {
+                background: #2d2d2d;
+                border-color: #444;
+            }
+            
+            .social-link:hover {
+                background: #383838;
+                border-color: #555;
+            }
+            
+            .social-link i {
+                background: #383838;
+            }
+            
+            .link-url {
+                color: #a0aec0;
+            }
+            
+            .back-home {
+                color: #63b3ed;
+            }
+            
+            .back-home:hover {
+                background: rgba(99, 179, 237, 0.1);
+            }
+        }
+        
+        /* Specific icon colors */
+        .fa-envelope { color: #d44638 !important; }
+        .fa-phone { color: #25d366 !important; }
+        .fa-github { color: #333 !important; }
+        .fa-linkedin { color: #0a66c2 !important; }
+        .fa-file-pdf { color: #e74c3c !important; }
+        .fa-link { color: #4a6cf7 !important; }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Loading profile...</p>
+    </div>
+    
+    <div class="profile-card" style="display: none;">
+        <div class="profile-header">
+            <div class="profile-image-container">
+                <img id="profile-image" class="profile-image" src="" alt="Profile Image" onerror="this.src='https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'">
+            </div>
+            <h1 id="profile-name" class="profile-name">Loading...</h1>
+            <div id="profile-title" class="profile-title">Profile</div>
+        </div>
+        <div class="profile-body">
+            <div id="profile-links" class="social-links">
+                <!-- Links will be added here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters
+        function getUrlParam(param) {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get(param) || '';
+            } catch (e) {
+                console.error('Error getting URL parameter:', e);
+                return '';
+            }
+        }
+
+        // Process photo URL (handle various URL formats)
+        function processPhotoUrl(url) {
+            if (!url) return '';
+            
+            // Decode URL-encoded characters
+            try {
+                url = decodeURIComponent(url);
+            } catch (e) {
+                console.error('Error decoding URL:', e);
+            }
+            
+            // Handle different URL formats
+            if (url.startsWith('content://')) {
+                // For content URIs, we need to use a different approach
+                return ''; // Will fall back to default avatar
+            } else if (url.startsWith('http')) {
+                // For web URLs, ensure they're properly encoded
+                return encodeURI(url).replace(/'/g, "%27").replace(/"/g, "%22");
+            }
+            
+            return url;
+        }
+
+        // Get all URL parameters with proper decoding
+        function getDecodedParam(param) {
+            try {
+                const value = getUrlParam(param);
+                return value ? decodeURIComponent(value.replace(/\+/g, ' ')) : '';
+            } catch (e) {
+                console.error(`Error decoding ${param}:`, e);
+                return getUrlParam(param) || '';
+            }
+        }
+
+        // Get all profile data with proper decoding
+        const profileData = {
+            id: getDecodedParam('id'),
+            name: getDecodedParam('name') || 'Profile',
+            title: getDecodedParam('title'),
+            email: getDecodedParam('email'),
+            phone: getDecodedParam('phone'),
+            github: getDecodedParam('github'),
+            linkedin: getDecodedParam('linkedin'),
+            resume: getDecodedParam('resume'),
+            photo: processPhotoUrl(getUrlParam('photo'))
+        };
+        
+        console.log('Profile Data:', profileData); // For debugging
+
+        // Function to create a social link
+        function createSocialLink(icon, title, url, isEmail = false, isPhone = false) {
+            if (!url) return '';
+            
+            // Clean up the URL first
+            url = url.trim();
+            
+            let href = url;
+            let displayText = url;
+            let linkTitle = title;
+            
+            if (isEmail) {
+                // Handle email
+                const email = url.replace(/^mailto:/i, '');
+                href = `mailto:${email}`;
+                linkTitle = 'Email';
+                displayText = email;
+            } else if (isPhone) {
+                // Handle phone numbers
+                const phone = url.replace(/[^0-9+]/g, '');
+                href = `tel:${phone}`;
+                linkTitle = 'Call';
+                displayText = url; // Show original format
+            } else {
+                // Handle web URLs
+                try {
+                    // If it's not a complete URL, add https://
+                    if (!url.match(/^[a-zA-Z]+:\/\//)) {
+                        // Special handling for known services
+                        if (icon === 'github') {
+                            href = `https://github.com/${url.replace(/^@/, '')}`;
+                        } else if (icon === 'linkedin') {
+                            href = `https://linkedin.com/in/${url}`;
+                        } else {
+                            href = `https://${url}`;
+                        }
+                    }
+                    
+                    // Format display text
+                    try {
+                        const urlObj = new URL(href);
+                        displayText = urlObj.hostname.replace('www.', '');
+                        if (urlObj.pathname !== '/') {
+                            displayText += urlObj.pathname;
+                        }
+                    } catch (e) {
+                        console.error('Error parsing URL:', e);
+                    }
+                } catch (e) {
+                    console.error('Error processing URL:', e);
+                }
+            }
+            
+            // Format display text for social links
+            if (!isEmail && !isPhone) {
+                try {
+                    const urlObj = new URL(href);
+                    displayText = urlObj.hostname.replace('www.', '');
+                    if (urlObj.pathname !== '/') {
+                        displayText += urlObj.pathname;
+                    }
+                } catch (e) {
+                    console.error('Error parsing URL:', e);
+                }
+            }
+            
+            const iconMap = {
+                'email': { class: 'fas', icon: 'envelope' },
+                'phone': { class: 'fas', icon: 'phone' },
+                'github': { class: 'fab', icon: 'github' },
+                'linkedin': { class: 'fab', icon: 'linkedin-in' },
+                'resume': { class: 'fas', icon: 'file-pdf' },
+                'default': { class: 'fas', icon: 'link' }
+            };
+            
+            // Get icon config or default
+            const iconConfig = iconMap[icon.toLowerCase()] || iconMap.default;
+            
+            // Special handling for resume to ensure it's always clickable
+            if (icon === 'resume') {
+                if (url.startsWith('content:')) {
+                    return `
+                        <a href="javascript:void(0)" class="social-link" onclick="alert('This profile has a local resume file uploaded from their device. It cannot be accessed online. For public sharing, please use a public Resume Link (e.g. Google Drive link) instead.')">
+                            <i class="${iconConfig.class} fa-${iconConfig.icon}"></i>
+                            <div class="link-text">
+                                <span class="link-title">${linkTitle}</span>
+                                <span class="link-url">Local PDF File (Not accessible online)</span>
+                            </div>
+                            <i class="fas fa-exclamation-triangle" style="color: #e67e22 !important;"></i>
+                        </a>
+                    `;
+                } else if (!url.startsWith('http')) {
+                    href = `https://${url}`;
+                }
+            }
+            
+            return `
+                <a href="${encodeURI(href)}" class="social-link" target="_blank" rel="noopener noreferrer">
+                    <i class="${iconConfig.class} fa-${iconConfig.icon}"></i>
+                    <div class="link-text">
+                        <span class="link-title">${linkTitle}</span>
+                        <span class="link-url" title="${displayText}">${displayText}</span>
+                    </div>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            `;
+        }
+
+        // Update the UI with profile data
+        function updateProfileUI() {
+            try {
+                // Update profile info
+                const nameElement = document.getElementById('profile-name');
+                const titleElement = document.getElementById('profile-title');
+                
+                if (nameElement) nameElement.textContent = profileData.name;
+                if (titleElement) titleElement.textContent = profileData.title || 'Profile';
+                
+                // Set profile image with fallback
+                const profileImage = document.getElementById('profile-image');
+                if (profileImage) {
+                    if (profileData.photo) {
+                        // Create a new image to test if the URL is valid
+                        const testImg = new Image();
+                        testImg.onload = function() {
+                            // If image loads successfully, set it
+                            profileImage.src = profileData.photo;
+                        };
+                        testImg.onerror = function() {
+                            // If image fails to load, use default avatar
+                            profileImage.src = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
+                        };
+                        testImg.src = profileData.photo;
+                    } else {
+                        // Use default avatar if no photo URL
+                        profileImage.src = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
+                    }
+                    
+                    // Add error handler as a backup
+                    profileImage.onerror = function() {
+                        this.src = 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y';
+                    };
+                }
+                
+                // Add social links
+                const linksContainer = document.getElementById('profile-links');
+                if (!linksContainer) return;
+                
+                let linksHTML = '';
+                
+                // Add email if available
+                if (profileData.email) {
+                    linksHTML += createSocialLink('email', 'Email', profileData.email, true);
+                }
+                
+                // Add phone if available
+                if (profileData.phone) {
+                    linksHTML += createSocialLink('phone', 'Call', profileData.phone, false, true);
+                }
+                
+                // Add GitHub if available
+                if (profileData.github) {
+                    linksHTML += createSocialLink('github', 'GitHub', profileData.github);
+                }
+                
+                // Add LinkedIn if available
+                if (profileData.linkedin) {
+                    linksHTML += createSocialLink('linkedin', 'LinkedIn', profileData.linkedin);
+                }
+                
+                // Add Resume if available - always show as a clickable link
+                if (profileData.resume) {
+                    let resumeUrl = profileData.resume;
+                    if (!resumeUrl.startsWith('http') && !resumeUrl.startsWith('content:')) {
+                        resumeUrl = 'https://' + resumeUrl;
+                    }
+                    linksHTML += createSocialLink('resume', 'View Resume', resumeUrl);
+                }
+                
+                // Update the container with all links or show a message
+                if (linksHTML) {
+                    linksContainer.innerHTML = linksHTML;
+                } else {
+                    linksContainer.innerHTML = '<div class="no-links">No contact information available</div>';
+                }
+                
+            } catch (error) {
+                console.error('Error updating profile UI:', error);
+            }
+        }
+
+        // Show loading spinner initially
+        document.addEventListener('DOMContentLoaded', function() {
+            const loading = document.getElementById('loading');
+            const profileCard = document.querySelector('.profile-card');
+            
+            if (loading) loading.style.display = 'block';
+            
+            // Update UI and show content when ready
+            updateProfileUI();
+            
+            // Hide loading and show profile with fade-in effect
+            setTimeout(() => {
+                if (loading) loading.style.display = 'none';
+                if (profileCard) {
+                    profileCard.style.display = 'block';
+                    profileCard.style.animation = 'fadeIn 0.5s ease-in';
+                }
+            }, 500);
+            
+            // Add "Get in Touch" heading above the links
+            const linksContainer = document.getElementById('profile-links');
+            if (linksContainer && linksContainer.children.length > 0) {
+                const heading = document.createElement('h2');
+                heading.className = 'section-heading';
+                heading.textContent = 'Get in Touch';
+                linksContainer.parentNode.insertBefore(heading, linksContainer);
+            }
+        });
+        
+        // Add fadeIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
