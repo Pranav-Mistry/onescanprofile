@@ -1,6 +1,6 @@
 # OneScanProfile
 
-OneScanProfile is an offline-first Android application and serverless web fallback system that allows you to instantly share your professional details (Name, Contact Info, GitHub, LinkedIn, and Resume) via a single custom QR code.
+OneScanProfile is a native Android application built using Android Studio, featuring an offline-first local database and a serverless web fallback system that allows you to instantly share your professional details (Name, Contact Info, GitHub, LinkedIn, and Resume) via a single custom QR code.
 
 ---
 
