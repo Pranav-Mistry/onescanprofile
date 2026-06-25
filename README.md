@@ -18,7 +18,7 @@ OneScanProfile is an offline-first Android application and serverless web fallba
 
 | Home Screen | Edit Profile | QR Code Screen |
 | :---: | :---: | :---: |
-| *[Add Screenshot]* | *[Add Screenshot]* | *[Add Screenshot]* |
+| <img src="screenshots/home_screen.png" width="250" alt="Home Screen"/> | <img src="screenshots/edit_profile.png" width="250" alt="Edit Profile"/> | <img src="screenshots/qr_code_screen.png" width="250" alt="QR Code Screen"/> |
 
 ---
 
